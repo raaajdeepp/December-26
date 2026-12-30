@@ -4,7 +4,6 @@
 
 A local photo editor with 19 presets. Holiday CCD is selected on first use. Open index.html directly in a modern browser. No installation, account, server, or external assets are required.
 
-Black Grain gives you grainy monochrome with soft highlights. Shadow 1 adds muted amber tones and deep shadows. Shadow 2 brightens the midtones and brings out reds and golds.
 
 I love taking photos and editing them, and my favourite part of cinematography is how light and colour can change the mood of a scene.
 
