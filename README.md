@@ -21,6 +21,8 @@ Use Node.js 22 or later. Run `node test.js` for the regression suite and `node b
 
 ## Deployment
 
+The hosted build (`node build.js --hosted`) uses Vercel Web Analytics to count visitors and page views. Photos and edits stay on the device. The offline build (`node build.js`) and local source page contain no analytics script.
+
 Vercel builds each push to `main` for [the live editor](https://december-delta.vercel.app/). The build runs `node test.js` before packaging the standalone editor as `dist/index.html`.
 
 ## Limits
