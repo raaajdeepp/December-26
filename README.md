@@ -19,6 +19,10 @@ Use Node.js 22 or later. Run `node test.js` for the regression suite and `node b
 - studio.js manages previews, history, comparison and the file queue.
 - export.js processes overlapping strips and writes PNGs and uncompressed ZIP archives.
 
+## Deployment
+
+Vercel builds each push to `main` for [the live editor](https://december-delta.vercel.app/). The build runs `node test.js` before packaging the standalone editor as `dist/index.html`.
+
 ## Limits
 
 The canvas pipeline uses browser-decoded sRGB pixels. PNG export preserves displayed pixel dimensions, not EXIF metadata, HDR or every colour profile. HEIC support depends on the browser. The preview uses up to 960 pixels on the long edge on touch screens up to 900 CSS pixels wide and up to 1200 elsewhere. Exports use the full image dimensions. Grain and fine detail can differ at export scale. Large photos still require a full-size canvas, and batch archives must fit available memory and ZIP32 limits.
