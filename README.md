@@ -1,4 +1,6 @@
-# December
+# December '26
+
+[Open the photo editor](https://december-delta.vercel.app/)
 
 A local photo editor with 16 presets, including the candlelit Red Romantic look. Holiday CCD is selected on first use. Open index.html directly in a modern browser. No installation, account, server, or external assets are required.
 
