@@ -111,7 +111,7 @@ $('compare').onclick=()=>{
  $('position').oninput();
 };
 // Keep recipe IDs independent of display order.
-const featured=[0,1,2,8,15,16];
+const featured=[0,1,2,8,15,16,17,18,19];
 const presetOrder=[...featured,...looks.map((_,id)=>id).filter(id=>!featured.includes(id))];
 function thumbnails(){
  const strip=$('strip'),scroll=strip.scrollLeft;

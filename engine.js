@@ -17,7 +17,10 @@ const looks = [
  ['Disposable Camera',12,0,11,1.16,9,5,-9,-4,6,1,19,46,69,15,37],
  ['Pinterest Soft Glow',25,13,3,.86,7,0,2,4,1,6,-9,4,12,76,29],
  ['Classic Polaroid',34,-4,22,.77,9,5,-14,1,6,7,9,32,44,22,12],
- ['Red Romantic',5,-14,8,.94,48,-21,-40,17,-4,-2,26,33,12,38,56]
+ ['Red Romantic',5,-14,8,.94,48,-21,-40,17,-4,-2,26,33,12,38,56],
+ ['Black Grain',16,-6,22,0,0,0,0,0,0,0,22,24,88,36,0],
+ ['Shadow 1',18,-18,19,.78,12,3,-13,9,0,-3,21,39,49,51,12],
+ ['Shadow 2',12,4,9,1.08,10,2,-11,8,-1,1,26,24,32,33,16]
 ];
 const blank=()=>({id:0,strength:100,exposure:0,contrast:0,saturation:0,temperature:0,shadows:0,highlights:0,grain:0,bloom:0,halation:0,vignette:0,date:''});
 const clamp=x=>Math.min(1,Math.max(0,x));
@@ -70,6 +73,15 @@ function grade(src,y0,H,s){
    const haze=glow*light[p]*(1-t)*(s.id===3?108:75), halation=red*light[p]*(1-t)*155;
    const v=l+mix*(lift*sh+midpoint*mid-roll*t**5+curve*mid*(2*t-1)+blur);
    const value=(v*exp-128)*contrast+128+s.shadows*.64*(1-t)**2+s.highlights*.64*t*t-edge*d*d*t+grainValue;
+   // Neutral film grain and bloom, without the colour-specific corrections below.
+   if(sat===0){
+    const mono=value+haze, color=clamp(1-mix+s.saturation/100);
+    const tint=s.temperature*.37*(.45+mid);
+    a[k]=mono+color*(R-l)+tint+halation;
+    a[k+1]=mono+color*(G-l)+halation*.19;
+    a[k+2]=mono+color*(B-l)-tint;
+    continue;
+   }
    const green=clamp((G-Math.max(R,B))/40),skin=clamp((R-B)/100);
    const chroma=(1+mix*(sat-1-.09*green-.08*skin))*(1+s.saturation/100);
    const heat=mix*(1-.5*skin)*(mid+.85*t),temp=s.temperature*.37*(.45+mid);

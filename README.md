@@ -2,7 +2,9 @@
 
 [Open the photo editor](https://december-delta.vercel.app/)
 
-A local photo editor with 16 presets, including the candlelit Red Romantic look. Holiday CCD is selected on first use. Open index.html directly in a modern browser. No installation, account, server, or external assets are required.
+A local photo editor with 19 presets. Holiday CCD is selected on first use. Open index.html directly in a modern browser. No installation, account, server, or external assets are required.
+
+Black Grain gives you grainy monochrome with soft highlights. Shadow 1 adds muted amber tones and deep shadows. Shadow 2 brightens the midtones and brings out reds and golds.
 
 ## Editing
 
