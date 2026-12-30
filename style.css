@@ -138,3 +138,48 @@ footer{border-top:1px solid var(--line);padding:18px 3.4vw;text-align:center;col
  .preview{position:static}
  html{scroll-padding-top:var(--header-height,60px)}
 }
+
+.export-picker {
+  position: relative;
+}
+.formats {
+  padding: 5px;
+  border: 1px solid #ffda9666;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #fff7de29, transparent 48%, #ffcf771a), #241f17d9;
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: inset 0 1px 1px #ffffff61, inset 0 -1px 3px #ffca7152, 0 10px 32px #0006;
+}
+#export-formats {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(222px, 92vw);
+}
+#batch-formats {
+  margin-top: 6px;
+}
+.formats button[data-format] {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  width: 100%;
+  padding: 11px 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 13px;
+  color: #fff3d8;
+  font-size: 14px;
+}
+.formats button span {
+  color: #e3d9c8;
+  font-size: 12px;
+}
+.formats button + button {
+  margin-top: 3px;
+}
+.formats button[data-format]:is(:hover,:focus-visible,:active) {
+  background: #ffcf7726;
+  color: var(--gold);
+}

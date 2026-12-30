@@ -147,7 +147,7 @@ async function decode(f){
  catch{throw Error('Cannot open '+f.name+'. Try JPEG, PNG or WebP.')}
  finally{URL.revokeObjectURL(url)}
 }
-function lock(value){busy=value;$('open').disabled=$('queue').disabled=$('export').disabled=$('batch').disabled=value;$('files').disabled=value;document.querySelector('aside').inert=document.querySelector('article').inert=value}
+function lock(value){if(value)closeFormats();busy=value;$('open').disabled=$('queue').disabled=$('export').disabled=$('batch').disabled=value;$('files').disabled=value;document.querySelector('aside').inert=document.querySelector('article').inert=value}
 let index=0;
 async function openPhotos(list,i=0){
  if(busy||!list.length)return;lock(true);
@@ -167,24 +167,59 @@ $('files').onchange=e=>{openPhotos(Array.from(e.target.files));e.target.value=''
 $('queue').onchange=e=>openPhotos(files,Number(e.target.value));
 window.ondragover=e=>e.preventDefault();
 window.ondrop=e=>{e.preventDefault();openPhotos(Array.from(e.dataTransfer.files))};
-async function download(all){
+async function download(all,format){
  if(busy)return;lock(true);invalidate();
  const options={...state},entries=[],count=all?files.length:1;
  try{
   for(let i=0;i<count;i++){
    const j=all?i:index,img=j===index?photo:await decode(files[j]);
    const name=(files[j]?.name||'December-demo').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_');
-   const blob=await renderFull(img,options,n=>statusText('Rendering '+(i+1)+' / '+count+' · '+n+'%'));
-   entries.push([(all?(i+1)+'-':'')+name+'-December.png',blob]);
+   const blob=await renderFull(img,options,n=>statusText('Rendering '+(i+1)+' / '+count+' · '+n+'%'),format);
+   entries.push([(all?(i+1)+'-':'')+name+'-December.'+format,blob]);
   }
   statusText('Preparing download…');
   const a=$('download');a.href=URL.createObjectURL(all?await archive(entries):entries[0][1]);
   a.download=all?'December.zip':entries[0][0];a.hidden=false;a.click();
-  statusText(all?'ZIP ready · '+count+' photos':'Full-size PNG ready');
+  statusText(all?'ZIP ready · '+count+' photos':'Full-size '+format.toUpperCase()+' ready');
  }catch(e){statusText(e.message||'Export failed. Try fewer photos.')}
  finally{lock(false)}
 }
-$('export').onclick=()=>download(false);$('batch').onclick=()=>download(true);
+function closeFormats() {
+  for (const picker of document.querySelectorAll(".export-picker")) {
+    picker.querySelector(".formats").hidden = true;
+    picker.firstElementChild.setAttribute("aria-expanded", "false");
+  }
+}
+for (const id of ["export", "batch"]) {
+  const trigger = $(id), picker = trigger.parentElement;
+  const menu = $("format-options").content.firstElementChild.cloneNode(true);
+  menu.id = id + "-formats";
+  picker.append(menu);
+  trigger.setAttribute("aria-controls", menu.id);
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.onclick = () => {
+    const opening = menu.hidden;
+    closeFormats();
+    if (opening) {
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+    }
+  };
+  for (const option of menu.querySelectorAll("button")) {
+    option.onclick = () => download(id === "batch", option.dataset.format);
+  }
+  picker.onkeydown = (e) => {
+    if (e.key === "Escape" && !menu.hidden) {
+      closeFormats();
+      trigger.focus();
+    }
+  };
+}
+for (const event of ["pointerdown", "focusin"]) {
+  document.addEventListener(event, (e) => {
+    if (!e.target.closest(".export-picker")) closeFormats();
+  });
+}
 
 // A generated illustration keeps the demo offline and free of personal photos.
 function landscape(){

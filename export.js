@@ -14,7 +14,7 @@ function stamp(g,date){
  g.fillText(formatStamp(date),w-u*.05,h-u*.05);
  g.restore();
 }
-async function renderFull(image,state,progress){
+async function renderFull(image,state,progress,format="png"){
  const canvas=document.createElement('canvas');
  const w=canvas.width=image.naturalWidth||image.width,h=canvas.height=image.naturalHeight||image.height;
  const pad=2*radius(w,h)+1,g=canvas.getContext('2d',{willReadFrequently:true});
@@ -32,13 +32,23 @@ async function renderFull(image,state,progress){
    await new Promise(resolve=>setTimeout(resolve,0));
   }
   stamp(g,state.date);
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob)throw Error('Image exceeds browser export limits.');
+    const jpeg = format === "jpg";
+    if (jpeg) {
+      // Composite behind the graded image so transparent areas export as white.
+      g.globalCompositeOperation = "destination-over";
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, w, h);
+    }
+    const blob = await new Promise((resolve) =>
+      jpeg ? canvas.toBlob(resolve, "image/jpeg", 0.95) : canvas.toBlob(resolve, "image/png"),
+    );
+    if (!blob) throw Error("Image exceeds browser export limits.");
+    if (jpeg && blob.type !== "image/jpeg") throw Error("JPG unavailable. Try PNG.");
   return blob;
  }finally{canvas.width=0}
 }
 
-// Store PNG bytes without recompressing. Standard ZIP32, UTF-8 entry names.
+// Store image bytes without recompressing. Standard ZIP32, UTF-8 entry names.
 const crcTable=Uint32Array.from({length:256},(_,v)=>{
  for(let i=0;i<8;i++)v=(v>>>1)^((v&1)?0xedb88320:0);
  return v;

@@ -70,7 +70,13 @@ SOFTWARE.
   <path d="M5 12h14" />
   <path d="M12 5v14" />
 </svg><span>Open photos</span></button><input type="file" accept="image/*" multiple hidden id="files">
- <button id="export">EXPORT</button></div>
+ <div class="export-picker"><button id="export">EXPORT</button></div></div>
+ <template id="format-options">
+  <div class="formats" role="group" aria-label="Export format" hidden>
+   <button data-format="jpg"><strong>Save as JPG</strong><span>95% quality · Smaller file</span></button>
+   <button data-format="png"><strong>Save as PNG</strong><span>Lossless · Larger file</span></button>
+  </div>
+ </template>
 </header>
 <main>
 <article>
@@ -92,7 +98,7 @@ SOFTWARE.
  <div id="sliders"></div>
  <details><summary>Date stamp</summary><label>Print date<input type="date" id="date"></label><button id="clear">Remove stamp</button></details>
 
- <button id="batch" hidden>Export all as ZIP</button>
+ <div class="export-picker"><button id="batch" hidden>Export all as ZIP</button></div>
  <a id="download" hidden>Download again ↓</a>
  <p>Processed on your device · No uploads</p>
 </aside>
