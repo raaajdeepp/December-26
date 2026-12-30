@@ -14,7 +14,16 @@ December started with me writing prompts for a single filter. Somewhere along th
 - Open or drop one or more photos. The dropdown switches the active photo. All photos share one recipe.
 - Choose a preview or Original. The intensity control blends the look with the source. Manual sliders are offsets and stay in place when you change presets. Type a value and press Enter, or scroll over a value or slider to adjust it. Double-click a slider to reset it. Reset all returns to Original.
 - Compare using the draggable split. The date stamp is optional.
-- Export PNG saves the active image. Export all builds a ZIP of full-size PNGs. The demo landscape is generated locally. No personal photos are included.
+- The demo landscape is generated locally. No personal photos are included.
+
+## Exporting photos
+
+Single and batch exports both support **JPG at 95% quality** and **lossless PNG**. Both formats keep the original pixel dimensions.
+
+- **Single photo** — Click **EXPORT** and choose **Save as JPG** or **Save as PNG** to download the active photo.
+- **Batch** — Open multiple photos, click **Export all** and choose a format. December downloads one ZIP containing every edited photo in that format.
+
+JPG usually produces smaller files and fills transparent areas with white. PNG preserves transparency and fine detail without compression loss.
 
 ## Development
 
@@ -22,7 +31,7 @@ Use Node.js 22 or later. Run `node test.js` for the regression suite and `node b
 
 - engine.js contains the colour recipes, deterministic grain and highlight diffusion.
 - studio.js manages previews, history, comparison and the file queue.
-- export.js processes overlapping strips and writes PNGs and uncompressed ZIP archives.
+- export.js processes overlapping strips and writes JPGs, PNGs and uncompressed ZIP archives.
 
 ## Deployment
 
@@ -32,6 +41,6 @@ Vercel builds each push to `main` for [the live editor](https://december-delta.v
 
 ## Limits
 
-The canvas pipeline uses browser-decoded sRGB pixels. PNG export preserves displayed pixel dimensions, not EXIF metadata, HDR or every colour profile. HEIC support depends on the browser. The preview uses up to 960 pixels on the long edge on touch screens up to 900 CSS pixels wide and up to 1200 elsewhere. Exports use the full image dimensions. Grain and fine detail can differ at export scale. Large photos still require a full-size canvas, and batch archives must fit available memory and ZIP32 limits.
+The canvas pipeline uses browser-decoded sRGB pixels. JPG and PNG exports omit EXIF metadata and may lose HDR and colour profile information. HEIC support depends on the browser. The preview uses up to 960 pixels on the long edge on touch screens up to 900 CSS pixels wide and up to 1200 elsewhere. Exports use the full image dimensions. Grain and fine detail can differ at export scale. Large photos still require a full-size canvas, and batch archives must fit available memory and ZIP32 limits.
 
 These are independent visual interpretations of film and camera styles. No official film profiles are bundled.
